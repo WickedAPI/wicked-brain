@@ -14,7 +14,7 @@ A plain-markdown memory vault that Claude Code, Codex and Google Antigravity sha
 
 ## Try it
 - "Save what we decided about the database migration to my vault." (`/brain-save`)
-- "What do I already know about the Stripe webhook setup?" (`/brain-find`)
+- "What do I already know about our deployment setup?" (`/brain-find`)
 - "Run a health check on my vault and list anything stale or duplicated." (`/brain-health`)
 
 ## What leaves your machine
