@@ -53,7 +53,7 @@ from mcp.types import ToolAnnotations  # noqa: E402
 
 # Keep equal to pyproject.toml's version (tests/test_submission.py pins them together).
 # Reported to clients as serverInfo.version; without it FastMCP reports the MCP SDK's version.
-SERVER_VERSION = "0.1.1"
+SERVER_VERSION = "0.1.2"
 
 mcp = FastMCP("wicked-brain")
 try:
