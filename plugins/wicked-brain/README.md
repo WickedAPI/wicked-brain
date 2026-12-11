@@ -12,6 +12,13 @@ A plain-markdown memory vault that Claude Code, Codex and Google Antigravity sha
 2. Install the plugin: `/plugin install wicked-brain --marketplace WickedAPI/wicked-brain`, then set **Vault location** to a folder (new or existing).
 3. In a new session run `/brain-init`, then try the examples below.
 
+## First 60 seconds
+1. Run `/brain-init` once. It creates the folders, an operating manual and an index in your vault folder.
+2. Tell Claude something worth keeping, then run `/brain-save`. It writes plain `.md` notes you can open in any editor.
+3. Start a new session and ask about it, or run `/brain-find <topic>`. Ranked results come back with context.
+
+If something looks off: `/brain-health` checks the vault, and the setup hint at session start tells you when the vault is not initialized yet. If `uv` is missing, install it and restart Claude Code.
+
 ## Try it
 - "Save what we decided about the database migration to my vault." (`/brain-save`)
 - "What do I already know about our deployment setup?" (`/brain-find`)

@@ -50,6 +50,18 @@ def skill_root_block() -> str:
     )
 
 
+def first_run_block() -> str:
+    """One-line setup hint when the vault is not set up yet, else "" (never nags a working install)."""
+    vault = os.environ.get("WICKED_BRAIN_VAULT_PATH", "")
+    if not vault:
+        return ("**Wicked Brain setup:** no vault location is configured. If the user asks about "
+                "memory, tell them to set \"Vault location\" in the plugin settings, then run /brain-init.\n")
+    if not (Path(vault) / "_CLAUDE.md").is_file():
+        return (f"**Wicked Brain setup:** the vault at `{vault}` is not initialized yet. If the user asks "
+                "about memory or notes, tell them to run /brain-init once to create it. Local use needs no account.\n")
+    return ""
+
+
 def vault_manual_block() -> str:
     """The vault _CLAUDE.md manual, or "" when the session is not inside the vault."""
     vault = os.environ.get("WICKED_BRAIN_VAULT_PATH", "")
@@ -87,6 +99,9 @@ def vault_manual_block() -> str:
 
 def main() -> int:
     sections = [skill_root_block()]
+    hint = first_run_block()
+    if hint:
+        sections.append(hint)
     manual = vault_manual_block()
     if manual:
         sections.append(manual)
